@@ -1,0 +1,87 @@
+{% extends 'applications/base.html' %}
+
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+    <section class="welcome-row">
+        <div>
+            <p class="eyebrow">YOUR JOB SEARCH</p>
+            <h1>Good to see you, {{ user.username }}.</h1>
+            <p class="muted">A clear view of every opportunity you're working toward.</p>
+        </div>
+        <a class="button button-primary" href="{% url 'applications:create' %}">＋ Track an application</a>
+    </section>
+
+    <section class="stat-grid" aria-label="Application summary">
+        <article class="stat-card">
+            <span class="stat-icon icon-lilac">↗</span>
+            <span class="stat-label">Total applications</span>
+            <strong>{{ total_count }}</strong>
+            <span class="stat-foot">opportunities tracked</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon icon-peach">◷</span>
+            <span class="stat-label">In interviews</span>
+            <strong>{{ interview_count }}</strong>
+            <span class="stat-foot">conversations in progress</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon icon-green">✳</span>
+            <span class="stat-label">Offers</span>
+            <strong>{{ offer_count }}</strong>
+            <span class="stat-foot">reasons to celebrate</span>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">THE BIG PICTURE</p>
+                    <h2>Application pipeline</h2>
+                </div>
+                <a class="text-link" href="{% url 'applications:list' %}">View all <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="pipeline">
+                {% for item in status_counts %}
+                    <a class="pipeline-row" href="{% url 'applications:list' %}?status={{ item.value }}">
+                        <span class="status-dot status-dot--{{ item.value }}"></span>
+                        <span class="pipeline-label">{{ item.label }}</span>
+                        <span class="pipeline-count">{{ item.count }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">RECENT ACTIVITY</p>
+                    <h2>Latest applications</h2>
+                </div>
+                <a class="text-link" href="{% url 'applications:list' %}">See all <span aria-hidden="true">→</span></a>
+            </div>
+            {% if recent_applications %}
+                <div class="recent-list">
+                    {% for application in recent_applications %}
+                        <a class="recent-row" href="{% url 'applications:update' application.pk %}">
+                            <span class="company-avatar">{{ application.company|first|upper }}</span>
+                            <span class="recent-main">
+                                <strong>{{ application.position }}</strong>
+                                <span>{{ application.company }}</span>
+                            </span>
+                            <span class="status-pill status--{{ application.status }}">{{ application.get_status_display }}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state compact-empty">
+                    <span class="empty-illustration">✳</span>
+                    <h3>Your next chapter starts here.</h3>
+                    <p>Add your first application to start building your pipeline.</p>
+                    <a class="text-link" href="{% url 'applications:create' %}">Add an application →</a>
+                </div>
+            {% endif %}
+        </article>
+    </section>
+{% endblock %}

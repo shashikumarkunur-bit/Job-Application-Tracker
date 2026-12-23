@@ -1,0 +1,32 @@
+{% extends 'applications/base.html' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+    <section class="auth-layout">
+        <div class="auth-copy">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Your next opportunity is out there.</h1>
+            <p class="muted">Pick up where you left off and keep your search moving.</p>
+            <div class="auth-decoration"><span>✳</span><span>↗</span><span>◷</span></div>
+        </div>
+        <div class="panel auth-card">
+            <h2>Log in to Applywise</h2>
+            <p class="muted">Good things are in progress.</p>
+            <form method="post">
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+                {% for field in form %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                    </div>
+                {% endfor %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button class="button button-primary button-wide" type="submit">Log in</button>
+            </form>
+            <p class="auth-switch">New to Applywise? <a href="{% url 'accounts:signup' %}">Create an account</a></p>
+        </div>
+    </section>
+{% endblock %}

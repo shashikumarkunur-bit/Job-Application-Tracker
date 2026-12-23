@@ -1,0 +1,31 @@
+{% extends 'applications/base.html' %}
+
+{% block title %}{% if object %}Edit application{% else %}Add application{% endif %}{% endblock %}
+
+{% block content %}
+    <section class="form-layout">
+        <div class="form-intro">
+            <p class="eyebrow">ONE STEP CLOSER</p>
+            <h1>{% if object %}Update this opportunity{% else %}Track a new opportunity{% endif %}</h1>
+            <p class="muted">Keep the details together so you can focus on what comes next.</p>
+        </div>
+        <div class="panel form-panel">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+                {% for field in form %}
+                    <div class="form-field {% if field.name == 'notes' %}form-field-full{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark"> *</span>{% endif %}</label>
+                        {{ field }}
+                        {% if field.help_text %}<div class="help-text">{{ field.help_text|safe }}</div>{% endif %}
+                        {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                    </div>
+                {% endfor %}
+                <div class="form-actions">
+                    <a class="button button-secondary" href="{% url 'applications:list' %}">Cancel</a>
+                    <button class="button button-primary" type="submit">{% if object %}Save changes{% else %}Save application{% endif %}</button>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

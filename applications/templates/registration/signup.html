@@ -1,0 +1,31 @@
+{% extends 'applications/base.html' %}
+
+{% block title %}Create account{% endblock %}
+
+{% block content %}
+    <section class="auth-layout">
+        <div class="auth-copy">
+            <p class="eyebrow">A FRESH START</p>
+            <h1>Make room for your next big thing.</h1>
+            <p class="muted">One simple space to organize your search, spot your momentum, and stay on top of every follow-up.</p>
+            <div class="auth-decoration"><span>✳</span><span>↗</span><span>◷</span></div>
+        </div>
+        <div class="panel auth-card">
+            <h2>Create your account</h2>
+            <p class="muted">Start tracking your applications for free.</p>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<div class="help-text">{{ field.help_text|safe }}</div>{% endif %}
+                        {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button class="button button-primary button-wide" type="submit">Create account</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+        </div>
+    </section>
+{% endblock %}
